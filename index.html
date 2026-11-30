@@ -110,6 +110,35 @@ img { max-width: 100%; display: block; }
 .phase h3 { font-size: 19px; }
 .phase ul, ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: 14px; }
 .sub-h { font-size: 20px; margin-top: 8px; }
+.feature { display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--shulang); border-radius: 6px; padding: 22px 24px; text-decoration: none; color: var(--ink); max-width: 46em; }
+.feature:hover { border-color: var(--shulang); }
+.feature-k { font-size: 12px; letter-spacing: .1em; color: var(--shulang); font-weight: 700; }
+.feature h3 { font-size: 24px; }
+.feature p { color: var(--muted); }
+.feature-more { color: var(--shulang); font-weight: 500; }
+.upcoming { max-width: 46em; font-size: 14px; color: var(--muted); display: grid; gap: 4px; }
+.upcoming ul { margin: 0; padding-left: 1.2em; }
+.entry-link { font-size: 14px; color: var(--shulang); text-decoration: none; }
+.entry-link:hover { text-decoration: underline; }
+.muted-note { font-size: 14px; color: var(--muted); }
+
+.essay { max-width: 44em; margin: 0 auto; padding: 40px 0 24px; display: grid; gap: 28px; }
+.essay-inner { display: grid; gap: 28px; }
+.essay-head { display: grid; gap: 8px; }
+.essay h1 { font-size: clamp(28px, 4.6vw, 40px); }
+.essay-sub { font-family: var(--display); font-size: 19px; color: var(--muted); }
+.byline { font-size: 14px; color: var(--muted); }
+.essay section { padding: 0; border: 0; display: grid; gap: 12px; }
+.essay h2 { font-size: 22px; }
+.essay p { font-size: 16.5px; line-height: 1.95; text-align: justify; }
+.abstract { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--leaf); border-radius: 6px; padding: 20px 22px !important; }
+.abstract h2 { font-size: 16px; color: var(--leaf); }
+.abstract p { font-size: 15px; }
+.muted { color: var(--muted); }
+mark.todo { background: #fff1a8; color: #4a3b00; padding: 0 3px; border-radius: 2px; }
+.refs ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; font-size: 14px; line-height: 1.7; }
+.back { font-size: 14px; }
+.essay [data-l="en"] p { text-align: left; }
 .plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 .plan div { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--shulang); border-radius: 6px; padding: 14px 16px; display: grid; gap: 4px; }
 .plan b { font-family: var(--display); }
@@ -130,6 +159,7 @@ footer .foot { display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; a
     <span class="brand">纖維與館藏 <span style="font-weight:500;color:var(--muted)">Fibre &amp; Collection</span></span>
     <nav class="links" aria-label="頁面導覽">
       <a href="#about"><span data-l="zh">關於我</span><span data-l="en">About</span></a>
+      <a href="#essays"><span data-l="zh">植物誌</span><span data-l="en">Essays</span></a>
       <a href="#plants"><span data-l="zh">植物條目</span><span data-l="en">Plants</span></a>
       <a href="#works"><span data-l="zh">作品</span><span data-l="en">Works</span></a>
       <a href="#fieldwork"><span data-l="zh">田野</span><span data-l="en">Fieldwork</span></a>
@@ -142,7 +172,7 @@ footer .foot { display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; a
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="home-view">
 
 <div class="hero">
   <div class="eyebrow"><span data-l="zh">作品集・植物文化網站原型</span><span data-l="en">Portfolio · Prototype of a plant-culture site</span></div>
@@ -165,8 +195,8 @@ footer .foot { display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; a
   <div class="sec-head">
     <h2 id="about-h"><span data-l="zh">關於我</span><span data-l="en">About</span></h2>
     <p>
-      <span data-l="zh">三條線在我身上並行：人類學的問題意識、工程的資料能力，以及在南澳的實作。</span>
-      <span data-l="en">Three threads run through my work: questions from anthropology, data skills from engineering, and hands-on practice in Nan'ao.</span>
+      <span data-l="zh">從南澳開始，經過人類學與軟體工程，又回到南澳：人類學的問題意識、軟體工程的資料能力，以及在南澳的實作，在我身上交織在一起。</span>
+      <span data-l="en">It started in Nan'ao, went through anthropology and software engineering, and came back to Nan'ao: questions from anthropology, data skills from software engineering, and hands-on practice, woven together.</span>
     </p>
   </div>
   <ol class="timeline">
@@ -182,7 +212,7 @@ footer .foot { display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; a
     </li>
     <li>
       <b><span data-l="zh">軟體工程</span><span data-l="en">Software engineering</span></b>
-      <span data-l="zh">現職 B2C 電商公司軟體工程師。日常處理資料結構、資訊架構與網站建置，並自行架設品牌網站的後台與資料庫。</span>
+      <span data-l="zh">B2C 電商公司軟體工程師。日常處理資料結構、資訊架構與網站建置，並自行架設品牌網站的後台與資料庫。</span>
       <span data-l="en">About 3.5 years as a software engineer in B2C e-commerce, working on data structures, information architecture and websites. I built my studio's site, including its back end and database.</span>
     </li>
     <li>
@@ -191,6 +221,33 @@ footer .foot { display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; a
       <span data-l="en">Learned the full ramie process, from growing to spinning and dyeing with shulang, from teacher 馮秋月, and took a paper-mulberry course run by a local association with Taiwan's Forestry and Nature Conservation Agency.</span>
     </li>
   </ol>
+</section>
+
+<section id="essays" aria-labelledby="essays-h">
+  <div class="sec-head">
+    <h2 id="essays-h"><span data-l="zh">植物誌</span><span data-l="en">Plant ethnographies</span></h2>
+    <p>
+      <span data-l="zh">以人類學的方式書寫植物：追索一種植物在不同社會中被使用、記錄與賦予意義的路徑。每一篇都連結到植物條目與館藏紀錄。</span>
+      <span data-l="en">Writing about plants anthropologically: following how one plant is used, recorded and given meaning across societies. Each essay links to plant entries and collection records.</span>
+    </p>
+  </div>
+  <a class="feature" href="#essay-silk">
+    <div class="feature-k"><span data-l="zh">植物誌 No.1</span><span data-l="en">Essay No.1</span></div>
+    <h3><span data-l="zh">紙做的絲綢：構樹、仿製與材料的價值</span><span data-l="en">Silk Made of Paper: Paper Mulberry, Imitation and the Value of Materials</span></h3>
+    <p>
+      <span data-l="zh">邱園館藏中有一件十九世紀日本的髮飾，用構樹紙模仿絲綢縐布，標籤上直接寫著「仿製」。一件仿製品的價值從哪裡來？本文主張，仿製不是價值的缺乏，而是價值在不同體系之間移動時留下的痕跡：從江戶的禁奢令、英國外交官的造紙調查、館藏的分類，到今天南澳的構樹飾品。</span>
+      <span data-l="en">Kew holds a nineteenth-century Japanese hair ornament that imitates silk crepe in paper mulberry paper, labelled an "imitation". Where does the value of an imitation come from? The essay argues that imitation is the trace value leaves as it moves between regimes: from Edo sumptuary laws, a British diplomat's paper survey and museum classification to paper mulberry ornaments made in Nan'ao today. (In Chinese, with English abstract.)</span>
+    </p>
+    <span class="feature-more"><span data-l="zh">閱讀全文 →</span><span data-l="en">Read the essay →</span></span>
+  </a>
+  <div class="upcoming">
+    <b><span data-l="zh">撰寫中</span><span data-l="en">In progress</span></b>
+    <ul>
+      <li><span data-l="zh">苧麻：從田間到線，一種纖維的勞動與時間</span><span data-l="en">Ramie: labour and time in a fibre</span></li>
+      <li><span data-l="zh">植物跟著人移動：華新街市場的植物調查</span><span data-l="en">Plants travel with people: a market survey on Huaxin Street</span></li>
+      <li><span data-l="zh">用途作為分類：小米的在地知識（徵得同意後公開）</span><span data-l="en">Classifying by use: local knowledge of millet (to be published with consent)</span></li>
+    </ul>
+  </div>
 </section>
 
 <section id="plants" aria-labelledby="plants-h">
@@ -203,7 +260,7 @@ footer .foot { display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; a
   </div>
   <div class="entries">
     <article class="entry">
-      <div class="ph">照片：苧麻剝麻或捻線 / Photo: stripping or spinning ramie</div>
+      <img src="photos/苧麻.jpg" alt="苧麻剝麻">
       <div class="entry-body">
         <div class="id">NA-001</div>
         <h3><span data-l="zh">苧麻</span><span data-l="en">Ramie</span></h3>
@@ -221,7 +278,7 @@ footer .foot { display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; a
       </div>
     </article>
     <article class="entry">
-      <div class="ph">照片：構樹或構樹作品 / Photo: paper mulberry</div>
+      <img src="photos/構樹書籤.jpg" alt="構樹書籤">
       <div class="entry-body">
         <div class="id">NA-002</div>
         <h3><span data-l="zh">構樹</span><span data-l="en">Paper mulberry</span></h3>
@@ -236,10 +293,11 @@ footer .foot { display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; a
           <dt><span data-l="zh">知識來源</span><span data-l="en">Learned from</span></dt>
           <dd><span data-l="zh">比亞毫協會與林業署合作課程</span><span data-l="en">Course by a local community association (比亞毫協會) with Taiwan's Forestry and Nature Conservation Agency</span></dd>
         </dl>
+        <a class="entry-link" href="#essay-silk"><span data-l="zh">閱讀植物誌：紙做的絲綢 →</span><span data-l="en">Read the essay →</span></a>
       </div>
     </article>
     <article class="entry">
-      <div class="ph">照片：薯榔染色 / Photo: dyeing with shulang</div>
+      <img src="photos/薯榔.jpeg" alt="薯榔">
       <div class="entry-body">
         <div class="id">NA-003</div>
         <h3><span data-l="zh">薯榔</span><span data-l="en">Shulang (dye yam)</span></h3>
@@ -275,12 +333,30 @@ footer .foot { display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; a
     <div class="work">
       <div class="ph">照片：構樹書籤</div>
       <h3><span data-l="zh">構樹書籤</span><span data-l="en">Paper mulberry bookmarks</span></h3>
+      <p><span data-l="zh">保留構樹皮處理後的纖維紋理，讓閱讀時能摸到植物本身。背後的植物故事，見植物誌〈紙做的絲綢〉。</span><span data-l="en">The fibre texture of processed bark is kept, so the plant can be felt while reading. See the essay on paper mulberry.</span></p>
     </div>
     <div class="work">
       <div class="ph">照片：構樹耳飾</div>
       <h3><span data-l="zh">構樹耳飾</span><span data-l="en">Paper mulberry earrings</span></h3>
+      <p><span data-l="zh">從當代生活出發的構樹飾品。EBC 館藏中，一百五十年前已有以構樹紙製成的日本髮飾。</span><span data-l="en">Everyday ornaments in paper mulberry. EBC holds a Japanese hair ornament made of paper mulberry paper, collected 150 years ago.</span></p>
     </div>
   </div>
+
+  <h3 class="sub-h"><span data-l="zh">製作過程與材料實驗</span><span data-l="en">Process and material tests</span></h3>
+  <div class="works">
+    <div class="work"><div class="ph">照片：苧麻剝麻與抽絲</div><p><span data-l="zh">苧麻從莖皮到纖維</span><span data-l="en">Ramie, from stem to fibre</span></p></div>
+    <div class="work"><div class="ph">照片：捻線後的苧麻線</div><p><span data-l="zh">捻線：纖維變成線</span><span data-l="en">Spinning fibre into thread</span></p></div>
+    <div class="work"><div class="ph">照片：薯榔染色樣</div><p><span data-l="zh">薯榔染的色樣</span><span data-l="en">Shulang dye samples</span></p></div>
+    <div class="work"><div class="ph">照片：構樹皮處理</div><p><span data-l="zh">構樹皮的剝取與處理</span><span data-l="en">Stripping and preparing paper mulberry bark</span></p></div>
+  </div>
+
+  <h3 class="sub-h"><span data-l="zh">工作坊（規劃中）</span><span data-l="en">Workshops (in planning)</span></h3>
+  <div class="plan">
+    <div><b><span data-l="zh">一片樹皮的旅程</span><span data-l="en">The journey of a piece of bark</span></b><span data-l="zh">親手處理構樹皮，同時看見它在太平洋、日本與臺灣的不同樣貌</span><span data-l="en">Handle paper mulberry bark while seeing its forms across the Pacific, Japan and Taiwan</span></div>
+    <div><b><span data-l="zh">從纖維到線</span><span data-l="en">From fibre to thread</span></b><span data-l="zh">苧麻剝麻與捻線體驗，認識一條線背後的時間與勞動</span><span data-l="en">Strip and spin ramie, and see the time and labour in a single thread</span></div>
+    <div><b><span data-l="zh">植物的顏色</span><span data-l="en">Colours from plants</span></b><span data-l="zh">以薯榔與植物敲染，認識染料植物的文化用途</span><span data-l="en">Dye with shulang and leaf-pounding, and learn how dye plants are used</span></div>
+  </div>
+  <p class="muted-note"><span data-l="zh">此外，我也規劃並帶領過地方手作工作坊，每場約 15 至 20 人。</span><span data-l="en">I have also run local craft workshops of 15–20 participants each.</span></p>
   <a class="btn" href="https://ane-object.nanaooo.studio"><span data-l="zh">前往 ANE Object 品牌網站</span><span data-l="en">Visit ANE Object</span></a>
 </section>
 
@@ -390,6 +466,169 @@ footer .foot { display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; a
 
 </main>
 
+<div id="essay-view" class="wrap" hidden>
+<article class="essay">
+  <div data-l="zh"><div class="essay-inner">
+
+  <div class="essay-head">
+    <div class="eyebrow">植物誌 No.1・Plant Ethnography</div>
+    <h1>紙做的絲綢：構樹、仿製與材料的價值</h1>
+    <p class="essay-sub">從邱園館藏 42851 到南澳的構樹飾品</p>
+    <p class="byline">陳柔安 Rou An Chen・初稿・2026 年 11 月</p>
+  </div>
+
+  <section class="abstract" aria-label="摘要 Abstract">
+    <h2>摘要</h2>
+    <p>邱園經濟植物標本館收藏了一件十九世紀日本的髮飾，它用構樹紙模仿絲綢縐布，標籤上直接寫著「仿製」（imitation）。本文以這件物件為起點，追問：一件仿製品的價值從哪裡來？本文主張，「仿製」不是價值的缺乏，而是價值在不同體系之間移動時留下的痕跡。這件髮飾至少經歷了三種價值體系：在日本，它讓一種因奢華而受管制的審美，以平價的材料進入日常；在英國外交官的調查中，它成為關於造紙工業的知識；進入館藏之後，它被歸類為「材料」。今天，當我在南澳用構樹製作飾品時，價值的方向又再一次反轉：構樹不再是絲綢的替代品，而被當作「在地」與「真實」的象徵。本文也以筆者作為非原住民族創作者的經驗，作為反身的材料。材料本身沒有固定的價值，價值存在於材料、人與制度的關係之中。</p>
+  </section>
+
+  <section>
+    <h2>一、一件「仿製品」的問題</h2>
+    <p>邱園經濟植物標本館（EBC）館藏編號 42851，名稱是「Imitation crape for ornamenting hair」。紀錄顯示，它以構樹（<i>Broussonetia papyrifera</i>）製成，產地日本，由英國駐日公使 Harry Parkes 蒐集，1874 年由南肯辛頓博物館轉入邱園。備註欄抄錄了原始標籤：這是一件仿縐綢的髮飾，稱為 Kanoko，連同繫繩都以樹皮紙製成（Royal Botanic Gardens, Kew n.d.-a）。</p>
+    <p>標籤的第一個字是「仿製」。在一般的價值判斷裡，仿製品是次等的：它不是真的絲綢，只是看起來像。但這件物件被慎重地蒐集、運送、登錄，保存了一百五十年。這讓我想問：一件仿製品的價值從哪裡來？它又在誰的眼中、因為什麼而有價值？</p>
+    <p>本文借用 Appadurai（1986）「價值體系」（regimes of value）與 Kopytoff（1986）「物的文化傳記」的觀點：物的價值不是內在的，而是在交換與流動中被賦予的；同一件物，在不同的時間與脈絡中，可能被放進截然不同的價值體系。我主張，「仿製」不是價值的缺乏，而是價值在不同體系之間移動時留下的痕跡。</p>
+  </section>
+
+  <section>
+    <h2>二、被模仿的是什麼：鹿の子與身分</h2>
+    <p>Kanoko，即日文的「鹿の子」，指的是一種絞染（shibori）工藝：在布上捏起並綁紮數以千計的細小顆粒，染出如小鹿背上斑點般的紋樣。這是絞染中最受推崇的一種，因為技術困難且極度耗工（National Gallery of Victoria n.d.）。</p>
+    <p>正因為昂貴，它也成為身分的標記。江戶幕府曾頒布多項禁奢令，以維持身分秩序，防止日漸富裕的商人階層炫耀財富；1683 年，鹿の子絞便因過於奢華而被禁止（National Gallery of Victoria n.d.）。禁令並沒有消除人們對這種紋樣的渴望，反而促使人們發展出其他方法，例如以手繪在絲綢上模仿絞染的紋樣（Postrel 2020）。</p>
+    <p>換言之，在這件髮飾被製作之前，「模仿鹿の子」本身已有一段歷史：它是人們在身分與財富的限制之下，仍然取得某種審美的方式。用構樹紙仿製鹿の子縐綢，延續的正是這條路徑：讓一種受限的奢華，以平價的材料進入日常。</p>
+  </section>
+
+  <section>
+    <h2>三、紙如何成為布</h2>
+    <p>Ingold（2007）提醒我們，與其抽象地談論「物質性」，不如回到材料本身的性質：材料是在被處理、被轉化的過程中，才顯現出它的可能。構樹之所以能「成為」絲綢，靠的是它韌皮纖維長而強韌的特性，讓紙可以被揉製出縐紋，柔軟、可彎折，摸起來像布。</p>
+    <p>日本以紙模仿布的技術，並不止於這件髮飾。明治時期以縐紙（chirimen-gami）製成的「縐紙本」，紙頁柔軟如布，後來成為西方旅人喜愛的紀念品，並外銷歐洲（Hayashida 2016）。</p>
+    <p>這裡還有一層更深的諷刺。凌純聲（1961）曾提出，中國古代的樹皮布文化可能影響了造紙術的發明。若此假說成立，那麼紙本身就可能源自以樹皮捶打成布的技術。用構樹紙去模仿布，於是像是一次繞了一大圈的回返：布成為紙，紙又再次假裝成布。</p>
+  </section>
+
+  <section>
+    <h2>四、在外交官手中：仿製成為工業知識</h2>
+    <p>42851 並不是 Parkes 的個人收藏。1869 年，應英國外交大臣的要求，Parkes 與橫濱、大阪、長崎三地的英國領事蒐集日本手抄紙與紙製品，並連同製法、成本與用途的資料一起寄回英國；這批收藏包含約 412 種樣本，涵蓋傘、外衣、髮飾與帽子等紙製品，主要存放於維多利亞與亞伯特博物館，其餘則在邱園（The Paper Conservator 1991）。收藏於 1871 年運抵南肯辛頓博物館，相關報告並呈交英國國會兩院；1874 年，其中一部分轉入邱園（Victoria and Albert Museum 1995）。</p>
+    <p>在這個脈絡裡，髮飾的價值再次改變。對它在日本的使用者而言，它是一件可以戴在頭上的美麗物件；對蒐集它的英國外交體系而言，它是一份證據，證明一種植物纖維可以被做成什麼、成本多少。「能模仿絲綢」這件事，從審美的成就，變成了技術與商業潛力的指標。</p>
+  </section>
+
+  <section>
+    <h2>五、進入館藏：從飾品到 MATERIALS</h2>
+    <p>進入 EBC 之後，這件髮飾的「用途」欄被記為 MATERIALS。這是依國際生物多樣性資訊標準組織（TDWG）經濟植物資料標準所做的分類（Royal Botanic Gardens, Kew n.d.-b）。對植物學的檢索而言，這個分類合理而必要；但它也意味著，這件物件作為「飾品」的意義，關於髮型、身體、身分與審美的那一面，並沒有一個欄位可以容納。</p>
+    <p>於是同一件物件，經歷了三次價值的轉換：在日本，它的價值在於讓人戴上「像是」鹿の子的美；在外交調查中，它的價值在於關於工業的知識；在館藏中，它的價值在於它是什麼材料做的。每一次轉換都保留了一部分，也略去了一部分。</p>
+  </section>
+
+  <section>
+    <h2>六、對照：太平洋的樹皮布並不是「替代品」</h2>
+    <p>構樹在太平洋走出另一條路。以樹皮內層製成的樹皮布，直到十九世紀以前，在太平洋島嶼被廣泛用來「取代織布」，製成衣著、陳設與儀式物件（Lennard and Mills 2020）。但「取代」這個說法本身就值得停下來看：它預設了織布才是常態，樹皮布是它的替代。對許多太平洋社會而言，樹皮布是無形知識的物質表現，也是儀式、戲劇與展演所需物件的基礎（University of Glasgow 2015），它不是任何東西的仿製品。</p>
+    <p>這個對照讓「仿製」的意思變得清楚：仿製從來不是材料本身的性質，而是一種關係。構樹紙在日本是「仿」絲綢，是因為絲綢在那個價值體系裡位居頂端；同樣的纖維在太平洋，本身就是最珍貴的布。</p>
+  </section>
+
+  <section>
+    <h2>七、反轉：南澳的構樹飾品與「在地」的價值</h2>
+    <p>回到我自己。我做飾品時用過的材料，多半是虎眼石、天河石、珍珠、珊瑚玉這類礦石與寶石。它們很美，卻幾乎都不是來自臺灣。我開始用構樹，最初的動機很單純：我想用一種來自臺灣、至今仍隨處可見的材料。構樹還帶著更大的故事：它與南島語族的遷徙、與「臺灣作為南島語族原鄉」的論述緊密相連，也連結了臺灣原住民族與太平洋的人群。</p>
+    <p>但這也正是我的困惑所在。我不是原住民族，也不是泰雅族人。構樹在原住民族文化中有其深厚的意義與詮釋，那不是我可以代言的。所以我的作品在形式上完全是現代的：耳飾、書籤，是我作為創作者自己的語彙，形式本身並不承載任何傳統的意涵。與臺灣、與南島相連的，只有材料本身。我一度懷疑：這樣的作品，還能說它在表達構樹的文化嗎？</p>
+    <p>42851 讓我換了一個角度看這個問題。那件髮飾也沒有在「再現」任何構樹文化：日本的工匠用一種平凡的在地材料，做出當時流行的審美形式。它的文化意義不在於形式上延續了什麼傳統，而在於材料、技術與人的生活之間的關係：為什麼是這種材料、在什麼樣的限制下、為了誰而做。如果價值存在於關係之中，那麼我的作品要回答的，就不是「它代表了哪種文化」，而是「我與這種植物、這片土地之間是什麼關係」。</p>
+    <p>對我而言，答案是：以材料扎根地方，以形式誠實面對自己的位置。選擇構樹，是選擇一種與我生活的土地有關的材料，而不是一顆跨越半個地球而來、來源難以追溯的石頭；保持現代的形式，則是承認我不是這個文化的傳承者，不去借用不屬於我的符號。這樣的作品不代表任何族群，但它可以成為一個入口：讓拿起它的人問一句「這是什麼材料？」，然後開始一段關於構樹的對話。</p>
+    <p>這個新的價值體系也有它的風險。當「天然」與「在地」成為賣點，構樹很容易被包裝成某種原初、帶有原住民族色彩的符號。42851 提醒我，作品的價值是被賦予的，而我也是賦予價值的人之一；我有責任說清楚，我的作品從哪裡來，以及它不代表什麼。</p>
+  </section>
+
+  <section>
+    <h2>八、結論：價值在關係之中</h2>
+    <p>一件用構樹紙仿製絲綢的髮飾，讓我們看見材料的價值如何移動：在禁奢令下，它是取得審美的方式；在帝國的調查中，它是工業知識；在館藏中，它是材料；在今天，同一種植物又被賦予「在地」與「真實」的價值。材料本身沒有固定的價值，價值存在於材料、人與制度的關係之中。</p>
+    <p>這也是我整理植物知識時想堅持的原則：一筆植物紀錄除了記下「它是什麼」，也應該記下「它在誰的眼中、因為什麼而有價值」。否則，我們保存了物件，卻遺失了讓它成為物件的那些關係。</p>
+  </section>
+
+  </div></div>
+  <div data-l="en"><div class="essay-inner">
+  <div class="essay-head">
+    <div class="eyebrow">Plant Ethnography No.1</div>
+    <h1>Silk Made of Paper: Paper Mulberry, Imitation and the Value of Materials</h1>
+    <p class="essay-sub">From Kew's collection object 42851 to paper mulberry ornaments in Nan'ao</p>
+    <p class="byline">Rou An Chen・Draft・November 2026</p>
+  </div>
+
+  <section class="abstract" aria-label="Abstract">
+    <h2>Abstract</h2>
+    <p>The Economic Botany Collection at the Royal Botanic Gardens, Kew, holds a nineteenth-century Japanese hair ornament that imitates silk crepe in paper mulberry paper; its label calls it an "imitation". Starting from this object, the essay asks where the value of an imitation comes from. It argues that imitation is not an absence of value but the trace that value leaves as it moves between regimes. The ornament passed through at least three: in Japan, it let a regulated luxury aesthetic enter everyday life through an inexpensive material; in a British diplomat's survey, it became knowledge about an industry; in the collection, it was classified as a "material". Today, as I make ornaments from paper mulberry in Nan'ao, the direction of value has reversed again: the plant is no longer a substitute for silk but a sign of the "local" and the "authentic". The essay also draws on my own position as a non-Indigenous maker. Materials have no fixed value; value lies in the relations between materials, people and institutions.</p>
+  </section>
+
+  <section>
+    <h2>1. The question of an "imitation"</h2>
+    <p>Catalogue number 42851 in Kew's Economic Botany Collection (EBC) is titled "Imitation crape for ornamenting hair". The record shows that it is made from paper mulberry (<i>Broussonetia papyrifera</i>), comes from Japan, was collected by Sir Harry Parkes, the British Minister to Japan, and was transferred to Kew from the South Kensington Museum in 1874. The notes transcribe the original label: an imitation crape hair ornament called Kanoko, with a tying string, both made of bark paper (Royal Botanic Gardens, Kew n.d.-a).</p>
+    <p>The first word on the label is "imitation". In everyday judgements of value, an imitation is second-rate: it is not real silk, it only looks like it. Yet this object was carefully collected, shipped and registered, and has been kept for a hundred and fifty years. So where does the value of an imitation come from, in whose eyes, and for what reasons?</p>
+    <p>The essay draws on Appadurai's (1986) notion of "regimes of value" and Kopytoff's (1986) "cultural biography of things": value is not intrinsic to an object but conferred through exchange and circulation, and the same object may enter very different regimes of value at different times and in different contexts. I argue that imitation is not an absence of value but the trace that value leaves as it moves between regimes.</p>
+  </section>
+
+  <section>
+    <h2>2. What was being imitated: kanoko and status</h2>
+    <p>Kanoko, "fawn spot", names a kind of shibori tie-dyeing in which thousands of tiny points of fabric are pinched and bound before dyeing, leaving dots like the spots on a young deer's back. It is the most revered form of shibori, because it is technically difficult and extremely labour-intensive (National Gallery of Victoria n.d.).</p>
+    <p>Because it was costly, it also marked status. The Tokugawa shogunate issued many sumptuary edicts to keep the social order in place and to stop increasingly wealthy merchants from displaying their wealth; in 1683, kanoko shibori was banned as too extravagant (National Gallery of Victoria n.d.). The bans did not end the desire for the pattern. Instead they pushed people to find other ways to get it, such as hand-painting silk to imitate tie-dye (Postrel 2020).</p>
+    <p>In other words, "imitating kanoko" already had a history before this ornament was made: it was a way of reaching a certain aesthetic within the limits of status and wealth. A kanoko crape made of paper mulberry paper follows the same path, letting a restricted luxury enter everyday life through an inexpensive material.</p>
+  </section>
+
+  <section>
+    <h2>3. How paper becomes cloth</h2>
+    <p>Ingold (2007) reminds us to turn away from abstract talk of "materiality" and back to the properties of materials themselves: a material shows what it can do only as it is worked and transformed. Paper mulberry can "become" silk because its long, strong bast fibres let paper be crinkled into crepe that is soft, flexible and cloth-like to the touch.</p>
+    <p>Japanese techniques for making paper behave like cloth went well beyond this ornament. In the Meiji period, books made entirely of crepe paper (chirimen-gami) had pages as soft as fabric; they became favourite souvenirs of Western visitors and were later exported to Europe (Hayashida 2016).</p>
+    <p>There is a deeper irony here. Ling Shun-sheng (1961) proposed that the barkcloth culture of ancient China may have influenced the invention of paper. If that hypothesis holds, paper itself may descend from the technique of beating bark into cloth. Making paper imitate cloth would then be a long way round back to the start: cloth became paper, and paper pretends to be cloth again.</p>
+  </section>
+
+  <section>
+    <h2>4. In a diplomat's hands: imitation becomes industrial knowledge</h2>
+    <p>42851 was not a private souvenir. In 1869, at the Foreign Secretary's request, Parkes and the British consuls in Yokohama, Osaka and Nagasaki collected handmade Japanese paper and paper artefacts, and sent them to England together with information on how they were made, what they cost and how they were used. The collection holds some 412 sample types, including umbrellas, coats, hair ornaments and hats; most is at the Victoria and Albert Museum and the rest at Kew (The Paper Conservator 1991). It reached the South Kensington Museum in 1871, a report was presented to both Houses of Parliament, and part of the collection went to Kew in 1874 (Victoria and Albert Museum 1995).</p>
+    <p>In this context the ornament's value changed again. For its wearers in Japan, it was a beautiful thing to put in one's hair; for the British diplomatic survey that collected it, it was evidence of what a plant fibre could be made into, and at what cost. "Being able to imitate silk" turned from an aesthetic achievement into a measure of technical and commercial potential.</p>
+  </section>
+
+  <section>
+    <h2>5. Into the collection: from ornament to MATERIALS</h2>
+    <p>In the EBC, the ornament's use is recorded as MATERIALS, a category from the TDWG Economic Botany Data Standard (Royal Botanic Gardens, Kew n.d.-b). For botanical retrieval, the category is reasonable and necessary. But it also means that the object's meaning as an ornament, its relation to hairstyles, bodies, status and taste, has no field to live in.</p>
+    <p>The same object thus went through three changes of value: in Japan, its value lay in letting someone wear a beauty that looked like kanoko; in the diplomatic survey, in the knowledge it carried about an industry; in the collection, in the material it was made of. Each change kept something and left something out.</p>
+  </section>
+
+  <section>
+    <h2>6. A contrast: Pacific barkcloth was never a "substitute"</h2>
+    <p>Paper mulberry took a different path in the Pacific. Barkcloth made from inner bark was widely used "in place of woven cloth" in the Pacific islands until the nineteenth century, for clothing, furnishings and ritual objects (Lennard and Mills 2020). The phrase "in place of" is worth pausing on: it assumes that woven cloth is the norm and barkcloth its stand-in. For many Pacific societies, barkcloth was a material expression of intangible knowledge and the basis of objects needed for ritual, theatre and spectacle (University of Glasgow 2015). It was not an imitation of anything.</p>
+    <p>The contrast makes the meaning of "imitation" clear: imitation is never a property of the material itself, but a relation. Paper mulberry paper "imitates" silk in Japan because silk sat at the top of that regime of value; in the Pacific, the same fibre was itself the most precious cloth.</p>
+  </section>
+
+  <section>
+    <h2>7. A reversal: paper mulberry ornaments in Nan'ao and the value of the "local"</h2>
+    <p>Back to myself. The materials I have used for ornaments are mostly stones and gems such as tiger's eye, amazonite, pearl and coral jade. They are beautiful, but almost none of them come from Taiwan. I started working with paper mulberry for a simple reason: I wanted a material that comes from Taiwan and can still be seen everywhere here. Paper mulberry also carries a larger story. It is closely tied to the migrations of Austronesian-speaking peoples and to the idea of Taiwan as their homeland, and it links Taiwan's Indigenous peoples with the peoples of the Pacific.</p>
+    <p>That is exactly where my uncertainty lies. I am not Indigenous, and I am not Atayal. Paper mulberry carries deep meanings and interpretations in Indigenous cultures, and they are not mine to speak for. So the form of my work is entirely modern: earrings and bookmarks are my own vocabulary as a maker, and the form carries no traditional meaning. Only the material connects it to Taiwan and to the Austronesian world. For a while I doubted whether such work could be said to express the culture of paper mulberry at all.</p>
+    <p>42851 let me see the question differently. That ornament did not "represent" any paper mulberry culture either: Japanese makers used an ordinary local material to create a form that was fashionable at the time. Its cultural meaning does not lie in continuing a traditional form, but in the relations between material, technique and people's lives: why this material, under what constraints, and for whom. If value lies in relations, then my work does not have to answer "which culture does it represent?" but "what is my relation to this plant and this land?"</p>
+    <p>My answer is to root the work in place through its material, and to be honest about my position through its form. Choosing paper mulberry means choosing a material tied to the land I live on, rather than a stone that has travelled halfway around the world from a source that is hard to trace. Keeping the form modern means admitting that I am not a bearer of this culture, and not borrowing symbols that are not mine. Such work does not represent any people, but it can be a way in: it invites whoever picks it up to ask "what is this material?", and to begin a conversation about paper mulberry.</p>
+    <p>This new regime of value has its own risks. When "natural" and "local" become selling points, paper mulberry can easily be packaged as a primordial sign with an Indigenous flavour. 42851 reminds me that the value of a work is conferred, and that I am one of the people conferring it. I am responsible for saying clearly where my work comes from, and what it does not stand for.</p>
+  </section>
+
+  <section>
+    <h2>8. Conclusion: value lies in relations</h2>
+    <p>A hair ornament that imitates silk in paper mulberry paper shows how the value of a material moves: under sumptuary laws, it was a way to reach an aesthetic; in an imperial survey, it was industrial knowledge; in the collection, it was a material; today, the same plant is given the value of the "local" and the "authentic". Materials have no fixed value; value lies in the relations between materials, people and institutions.</p>
+    <p>This is also the principle I want to hold to when organising plant knowledge: a plant record should note not only what something is, but in whose eyes, and for what reasons, it has value. Otherwise we keep the objects and lose the relations that made them what they are.</p>
+  </section>
+
+  </div></div>
+  <section id="essay-refs" class="refs">
+    <h2><span data-l="zh">參考文獻</span><span data-l="en">References</span></h2>
+    <ul>
+      <li>凌純聲。1961。〈中國古代的樹皮布文化與造紙術發明〉。《中央研究院民族學研究所集刊》11：1–49。</li>
+      <li>Appadurai, A. 1986. Introduction: Commodities and the Politics of Value. In <i>The Social Life of Things: Commodities in Cultural Perspective</i>, ed. A. Appadurai, 3–63. Cambridge: Cambridge University Press.</li>
+      <li>Hayashida, Y. 2016. Wrinkles in Time: Crepe-Paper Books in Watson Library. <i>In Circulation</i>, The Metropolitan Museum of Art. <a href="https://www.metmuseum.org/blogs/in-circulation/2016/crepe-paper">metmuseum.org</a></li>
+      <li>Ingold, T. 2007. Materials against Materiality. <i>Archaeological Dialogues</i> 14(1): 1–16.</li>
+      <li>Kopytoff, I. 1986. The Cultural Biography of Things: Commoditization as Process. In <i>The Social Life of Things: Commodities in Cultural Perspective</i>, ed. A. Appadurai, 64–91. Cambridge: Cambridge University Press.</li>
+      <li>Lennard, F., and A. Mills, eds. 2020. <i>Material Approaches to Polynesian Barkcloth: Cloth, Collections, Communities</i>. Leiden: Sidestone Press. <a href="https://www.sidestone.com/books/material-approaches-to-polynesian-barkcloth">Open access</a></li>
+      <li>National Gallery of Victoria. n.d. The Art of Imitation. <a href="https://www.ngv.vic.gov.au/essay/the-art-of-imitation/">ngv.vic.gov.au</a></li>
+      <li>Parkes, H. S. 1871. <i>Reports on the Manufacture of Paper in Japan</i>. Presented to both Houses of Parliament by Command of Her Majesty. London: Harrison &amp; Sons.</li>
+      <li>Postrel, V. 2020. Fashion Crimes. <i>Reason</i>, 26 December. <a href="https://reason.com/2020/12/26/fashion-crimes/">reason.com</a></li>
+      <li>Royal Botanic Gardens, Kew. n.d.-a. Imitation crape for ornamenting hair, Catalogue No. 42851. Economic Botany Collection database. <a href="https://ecbot.science.kew.org/read_ecbot.php?catno=42851">ecbot.science.kew.org</a></li>
+      <li>Royal Botanic Gardens, Kew. n.d.-b. Economic Botany Collection database: Help. <a href="https://ecbot.science.kew.org/Help.php">ecbot.science.kew.org/Help.php</a></li>
+      <li>The Paper Conservator. 1991. [Article on the Parkes Collection of Japanese paper]. <i>The Paper Conservator</i>. doi:10.1080/03094227.1991.9638392</li>
+      <li>University of Glasgow. 2015. New Funding to Shed Light on Ancient Pacific Textile Craft. News, 12 June. <a href="https://www.gla.ac.uk/news/archiveofnews/2015/june/headline_409370_en.html">gla.ac.uk</a></li>
+      <li>Victoria and Albert Museum. 1995. The Parkes Collection of Japanese Paper. <i>Conservation Journal</i> 15. <a href="https://www.vam.ac.uk/content/journals/conservation-journal/issue-15/the-parkes-collection-of-japanese-paper">vam.ac.uk</a></li>
+    </ul>
+  </section>
+  <p class="back"><a href="#essays"><span data-l="zh">← 回到植物誌</span><span data-l="en">← Back to essays</span></a></p>
+</article>
+</div>
+
+
 <footer>
   <div class="wrap foot">
     <div class="foot-main">
@@ -400,7 +639,7 @@ footer .foot { display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; a
       </p>
     </div>
     <div class="foot-links">
-      <a href="ane-object.nanaooo.studio"><span data-l="zh">ANE Object 品牌網站</span><span data-l="en">ANE Object</span></a>
+      <a href="https://ane-object.nanaooo.studio"><span data-l="zh">ANE Object 品牌網站</span><span data-l="en">ANE Object</span></a>
       <a href="mailto:aneobject@gmail.com">aneobject@gmail.com</a>
     </div>
     <p class="foot-meta">
@@ -424,6 +663,20 @@ footer .foot { display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; a
   var saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
   if (saved === 'en') set('en');
+})();
+
+(function () {
+  var home = document.getElementById('home-view'), essay = document.getElementById('essay-view');
+  function route() {
+    var id = location.hash.slice(1);
+    var showEssay = id === 'essay-silk';
+    essay.hidden = !showEssay; home.hidden = showEssay;
+    if (showEssay) { window.scrollTo(0, 0); return; }
+    var t = id && document.getElementById(id);
+    if (t) t.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
 })();
 </script>
 </body>
